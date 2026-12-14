@@ -2,14 +2,35 @@
   "use strict";
   const body = document.querySelector("#flight-years tbody");
   if (!body) return;
-  const format = new Intl.NumberFormat("en-US");
+  const formatter = new Intl.NumberFormat("en-US");
+  const svgNS = "http://www.w3.org/2000/svg";
+
+  // One SVG scale per metric. Keep the exact value as accessible table text.
+  function metric(row, value, maximum, series) {
+    const cell = document.createElement("span");
+    cell.className = "fy-meter";
+    const chart = document.createElementNS(svgNS, "svg");
+    chart.setAttribute("aria-hidden", "true");
+    chart.setAttribute("focusable", "false");
+    for (const [kind, width] of [["track", 100], [series, 100 * value / maximum]]) {
+      const bar = document.createElementNS(svgNS, "rect");
+      bar.setAttribute("class", "fy-" + kind);
+      bar.setAttribute("width", width + "%");
+      bar.setAttribute("height", "100%");
+      bar.setAttribute("rx", "4");
+      chart.append(bar);
+    }
+    cell.append(chart, formatter.format(value));
+    row.insertCell().append(cell);
+  }
   function render(years) {
     if (!Array.isArray(years) || !years.every((entry) =>
-      entry && /^\d{4}$/.test(entry.year) &&
+      entry && typeof entry.year === "string" && /^\d{4}$/.test(entry.year) &&
       Number.isSafeInteger(entry.count) && entry.count > 0 &&
       Number.isSafeInteger(entry.km) && entry.km >= 0
     )) return;
-    const peak = Math.max(1, ...years.map((entry) => entry.km));
+    const maxCount = Math.max(1, ...years.map((entry) => entry.count));
+    const maxKm = Math.max(1, ...years.map((entry) => entry.km));
     const table = document.createDocumentFragment();
     for (const { year, count, km } of years) {
       const row = document.createElement("tr");
@@ -17,17 +38,8 @@
       name.scope = "row";
       name.textContent = year;
       row.append(name);
-      row.insertCell().textContent = format.format(count);
-      const distance = document.createElement("span");
-      distance.className = "fy-distance";
-      const track = document.createElement("span");
-      track.className = "fy-track";
-      track.setAttribute("aria-hidden", "true");
-      const bar = document.createElement("span");
-      bar.style.width = (100 * km / peak) + "%";
-      track.append(bar);
-      distance.append(track, format.format(km));
-      row.insertCell().append(distance);
+      metric(row, count, maxCount, "count");
+      metric(row, km, maxKm, "km");
       table.append(row);
     }
     body.replaceChildren(table);

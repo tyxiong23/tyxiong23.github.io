@@ -67,4 +67,4 @@ I look forward to running in more places around the world and am always happy to
 Since I was in primary school, I has been volunteering for more than 580 hours. During high school, I served as a volunteer tour guide at the beautiful [Former Residence of Soong Ching-ling](http://www.sql.org.cn/). I was privileged to be a doping control chaperone at Yanqing Sliding Center for Beijing 2022 Winter Olympics. Here are some photos!
 ![](/images/misc/bj2022-small.png)
 
-**[Flight Log](/flights/?v=annual1)**
+**[Flight Log](/flights/?v=annual2)**

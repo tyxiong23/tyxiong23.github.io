@@ -1,6 +1,6 @@
 #flight-years {
   box-sizing: border-box;
-  width: min(100%, 50rem);
+  width: min(100%, 52rem);
   margin: 0 auto;
   padding: clamp(1.6rem, 6vw, 3.5rem) clamp(1rem, 4vw, 2.25rem) 4rem;
   color: #162d45;
@@ -55,30 +55,33 @@
 }
 #flight-years tr > :first-child {
   text-align: left;
-  width: 23%;
+  width: 18%;
   padding-left: .9rem;
   font-weight: 600;
 }
-#flight-years tr > :nth-child(2) { width: 22%; }
-#flight-years tr > :last-child { padding-right: .9rem; }
-#flight-years tbody tr:hover > * { background: #f8fafc; }
-#flight-years .fy-distance {
+#flight-years tr > :nth-child(2) { width: 34%; }
+#flight-years tr > :last-child { padding-right: .9rem; padding-left: clamp(1rem, 5vw, 3.15rem); }
+#flight-years tbody tr:hover > * { background: #f7fafc; }
+#flight-years .fy-meter {
   display: grid;
-  grid-template-columns: 1fr 4.6rem;
+  grid-template-columns: minmax(0, 1fr) 2.2rem;
+  gap: .45rem;
   align-items: center;
-  gap: .8rem;
-  margin-left: clamp(1rem, 5vw, 3.7rem);
 }
-#flight-years .fy-track, #flight-years .fy-track span {
-  display: block;
-  background: #e5edf4;
-  border-radius: .3rem;
-  height: .4rem;
+#flight-years td:last-child .fy-meter {
+  grid-template-columns: minmax(0, 1fr) 4.5rem;
 }
-#flight-years .fy-track span { background: #376c9e; }
-@media (max-width: 500px) {
-  #flight-years tr > :first-child { padding-left: .6rem; }
-  #flight-years tr > :last-child { padding-right: .6rem; }
-  #flight-years .fy-distance { margin-left: .5rem; gap: .4rem; grid-template-columns: 1fr 3.7rem; }
+#flight-years .fy-meter svg { width: 100%; height: .62rem; display: block; }
+#flight-years .fy-track { fill: #e8eef4; }
+#flight-years .fy-count { fill: #366b9d; }
+#flight-years .fy-km { fill: #21837f; }
+@media (max-width: 510px) {
+  #flight-years { padding-inline: .85rem; }
+  #flight-years tr > :first-child { width: 21%; padding-left: .45rem; }
+  #flight-years tr > :nth-child(2) { width: 29%; }
+  #flight-years tr > :last-child { padding: .75rem .45rem .75rem .85rem; }
   #flight-years thead th { font-size: .84rem; }
+  #flight-years .fy-meter { grid-template-columns: minmax(0, 1fr) 1.4rem; gap: .3rem; }
+  #flight-years td:last-child .fy-meter { grid-template-columns: minmax(0, 1fr) 3.8rem; }
+  #flight-years .fy-meter svg { height: .45rem; }
 }
