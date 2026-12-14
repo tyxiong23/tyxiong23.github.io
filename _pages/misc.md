@@ -8,6 +8,7 @@ author_profile: true
 
 {% include base_path %}
 
+
 Outside research and studying, I am a huge fan of sports, especially soccer, track & field and Formula One. I also enjoy a variety of hobbies, including playing the piano, volunteering, and being a vlogger. **Subscribe me on [Bilibili](https://space.bilibili.com/26738853)!**
 
 ## Sports
@@ -67,4 +68,4 @@ I look forward to running in more places around the world and am always happy to
 Since I was in primary school, I has been volunteering for more than 580 hours. During high school, I served as a volunteer tour guide at the beautiful [Former Residence of Soong Ching-ling](http://www.sql.org.cn/). I was privileged to be a doping control chaperone at Yanqing Sliding Center for Beijing 2022 Winter Olympics. Here are some photos!
 ![](/images/misc/bj2022-small.png)
 
-**[Flight Log](/flights/?v=annual2)**
+
