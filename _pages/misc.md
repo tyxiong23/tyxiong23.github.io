@@ -8,7 +8,7 @@ author_profile: true
 
 {% include base_path %}
 
-**[Flight History](/flights/)**
+**[Flight History](/flights/?v=annual1)**
 
 Outside research and studying, I am a huge fan of sports, especially soccer, track & field and Formula One. I also enjoy a variety of hobbies, including playing the piano, volunteering, and being a vlogger. **Subscribe me on [Bilibili](https://space.bilibili.com/26738853)!**
 
